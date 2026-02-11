@@ -1,0 +1,56 @@
+{
+  "name": "config-panel",
+  "displayName": "Config Panel",
+  "description": "VS Code extension with configuration panel supporting Japanese",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:config-panel.openPanel"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "config-panel.openPanel",
+        "title": "Open Config Panel",
+        "title.ja": "設定パネルを開く"
+      }
+    ],
+    "configuration": {
+      "title": "Config Panel",
+      "properties": {
+        "configPanel.language": {
+          "type": "string",
+          "default": "en",
+          "enum": ["en", "ja"],
+          "enumDescriptions": [
+            "English",
+            "Japanese (日本語)"
+          ],
+          "description": "Display language for the config panel"
+        },
+        "configPanel.theme": {
+          "type": "string",
+          "default": "auto",
+          "enum": ["auto", "light", "dark"],
+          "description": "Theme preference for the config panel"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.75.0",
+    "@types/node": "^18.0.0",
+    "typescript": "^5.0.0"
+  }
+}
